@@ -9,7 +9,7 @@ const conclusions = ['合格', '不合格', '待定']
 
 export default function InspectionList() {
   const { inspections, loading, fetchInspections } = useQuality()
-  const [filters, setFilters] = useState({ keyword: '', type: '', conclusion: '', startDate: '', endDate: '' })
+  const [filters, setFilters] = useState({ keyword: '', type: '', conclusion: '', inspector: '', startDate: '', endDate: '' })
 
   const handleFilter = (key, value) => {
     const next = { ...filters, [key]: value }
@@ -18,7 +18,7 @@ export default function InspectionList() {
   }
 
   const reset = () => {
-    const empty = { keyword: '', type: '', conclusion: '', startDate: '', endDate: '' }
+    const empty = { keyword: '', type: '', conclusion: '', inspector: '', startDate: '', endDate: '' }
     setFilters(empty)
     fetchInspections(empty)
   }
@@ -36,7 +36,7 @@ export default function InspectionList() {
         <Link to="/inspections/new" className="btn-primary"><Plus size={18} />新增检验</Link>
       </div>
 
-      <div className="card p-4 grid grid-cols-5 gap-3">
+      <div className="card p-4 grid grid-cols-6 gap-3">
         <div className="relative">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
           <input placeholder="搜索产品/批次" className="form-input pl-9" value={filters.keyword} onChange={e => handleFilter('keyword', e.target.value)} />
@@ -49,6 +49,7 @@ export default function InspectionList() {
           <option value="">全部结论</option>
           {conclusions.map(c => <option key={c} value={c}>{c}</option>)}
         </select>
+        <input placeholder="检验员" className="form-input" value={filters.inspector} onChange={e => handleFilter('inspector', e.target.value)} />
         <input type="date" className="form-input" value={filters.startDate} onChange={e => handleFilter('startDate', e.target.value)} />
         <div className="flex gap-2">
           <input type="date" className="form-input" value={filters.endDate} onChange={e => handleFilter('endDate', e.target.value)} />
